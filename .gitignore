@@ -1,0 +1,71 @@
+# ==========================================
+# Python Environment
+# ==========================================
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ==========================================
+# IDE and Notebook Settings
+# ==========================================
+.vscode/
+.ipynb_checkpoints/
+
+# ==========================================
+# macOS System Files
+# ==========================================
+.DS_Store
+
+# ==========================================
+# Environment Variables and Credentials
+# ==========================================
+.env
+.env.*
+
+# ==========================================
+# Financial Data and Databases
+# ==========================================
+data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.zip
+*.parquet
+
+# ==========================================
+# Private Reports and Analytical Outputs
+# ==========================================
+reports/
+visuals/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+
+# ==========================================
+# Tableau Workbooks and Data Extracts
+# ==========================================
+dashboard/
+*.twb
+*.twbx
+*.hyper
+*.tde
+*.tds
+*.tdsx
+
+# ==========================================
+# R Environment and Temporary Files
+# ==========================================
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+*.rds
+*.RData
