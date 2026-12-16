@@ -63,10 +63,10 @@ The modular architecture separates data preparation, database management, statis
 
 | Technology | Application |
 |---|---|
-| Python — Pandas, NumPy | ETL, validation, time-series processing, financial calculations |
+| Python - Pandas, NumPy | ETL, validation, time-series processing, financial calculations |
 | Matplotlib, Seaborn | Exploratory and statistical visualization |
 | SQL, SQLite | Relational database design, analytical queries, window functions |
-| R — lmtest, sandwich | Econometric modeling, diagnostic tests, robust inference |
+| R - lmtest, sandwich | Econometric modeling, diagnostic tests, robust inference |
 | Tableau | Executive dashboard, calculated fields, KPIs, interactive visualizations |
 | Git, GitHub | Version control, documentation, data governance |
 
