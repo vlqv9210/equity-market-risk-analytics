@@ -1,24 +1,32 @@
 # Equity Performance & Market Risk Analytics
 
-An end-to-end financial analytics project integrating automated data ingestion, relational database management, statistical modeling, econometric analysis, and business intelligence.
+An end-to-end financial analytics project combining data engineering, advanced SQL, statistical modeling, financial econometrics, and business intelligence to evaluate historical equity performance and market risk.
 
-**Python | SQL | R | Tableau | SQLite | Financial Analytics**
+**Python · SQL · R · SQLite · Tableau · Econometrics**
 
-## 1. Project Overview
+## Project Highlights
 
-This project investigates historical equity performance, risk-adjusted returns, and market sensitivity across four publicly traded companies representing different industries.
+| Metric | Scope |
+|---|---|
+| Research period | January 2016 – December 2025 |
+| Securities | 4 equities and 1 market benchmark |
+| Monthly observations | 600 |
+| SQL analytical views | 6 |
+| Rolling regression window | 36 months |
+| Tableau dashboard | 4 visualizations and 4 dynamic KPIs |
 
-The project combines data engineering, exploratory data analysis, advanced SQL, econometric modeling, and interactive visualization to develop a comprehensive framework for evaluating financial performance and market risk.
+Developed a modular analytical pipeline that transforms historical financial data into structured datasets, evaluates investment performance, estimates market sensitivity, and communicates financial risk through statistical visualizations and an interactive executive dashboard.
+
+## 1. Business Objectives
+
+The project addresses four primary financial research questions:
+
+- **Performance:** How do individual equities perform relative to the market benchmark?
+- **Risk:** How do volatility, downside exposure, and risk-adjusted performance differ across securities?
+- **Market sensitivity:** Are individual equity betas statistically different from the market beta of one?
+- **Economic conditions:** Does market exposure change across different economic periods?
 
 ### Research Scope
-
-- **Analysis period:** January 2016 – December 2025
-- **Frequency:** Monthly returns
-- **Study duration:** 10 years
-- **Observations per security:** 120
-- **Market benchmark:** SPDR S&P 500 ETF (SPY)
-
-### Selected Securities
 
 | Ticker | Company | Sector |
 |---|---|---|
@@ -28,514 +36,243 @@ The project combines data engineering, exploratory data analysis, advanced SQL, 
 | XOM | ExxonMobil | Energy |
 | SPY | SPDR S&P 500 ETF | Market Benchmark |
 
-## 2. Business Objectives
-
-The project addresses the following research questions:
-
-- How does historical investment performance differ across industries?
-- How do individual securities compare with the market benchmark?
-- Does higher historical volatility correspond to higher returns?
-- Which securities demonstrate stronger risk-adjusted performance?
-- Are individual equity betas statistically different from the market beta of one?
-- Does market sensitivity change across economic periods?
-- How much return variability is explained by systematic market risk?
-
-## 3. Technical Stack
-
-| Technology | Application |
-|---|---|
-| Python | Local data ingestion, ETL, validation and exploratory analysis |
-| Pandas | Data cleaning, transformation and aggregation |
-| NumPy | Numerical and financial calculations |
-| Matplotlib | Statistical and financial visualization |
-| Seaborn | Exploratory visualization |
-| SQL | Data querying, aggregation and performance analysis |
-| SQLite | Relational database management |
-| R | Regression modeling and econometric analysis |
-| lmtest | Statistical diagnostic testing |
-| sandwich | Heteroskedasticity-consistent and HAC covariance estimation |
-| Tableau | Interactive executive dashboard |
-| Git and GitHub | Version control and project documentation |
-
-## 4. Project Architecture
-
-```text
-Historical Financial Data
-          |
-          v
-Python Local Data Ingestion & ETL
-          |
-          v
-Data Cleaning & Validation
-          |
-          +------------------------+
-          |                        |
-          v                        v
-    SQLite Database          Exploratory Analysis
-          |                        |
-          v                        |
-    Advanced SQL                   |
-          |                        |
-          +------------+-----------+
-                       |
-                       v
-             R Statistical Modeling
-                       |
-                       v
-             Advanced Risk Analytics
-                       |
-                       v
-              Tableau Dashboard
-                       |
-                       v
-             Research Documentation
-```
-
-## 5. Data Engineering
-
-The data processing pipeline was developed to automate the preparation of historical financial information for statistical analysis.
-
-### Data Processing Workflow
-
-- Historical adjusted price ingestion from authorized local files
-- Monthly time-series resampling
-- Monthly return calculation
-- Wide-to-long data transformation
-- Security and industry classification
-- Economic period classification
-- Missing-value and duplicate validation
-- Risk-free rate integration
-- Structured analytical dataset generation
-
-Adjusted closing prices are used to account for corporate actions reflected in the provider's adjustment methodology.
-
-Monthly returns are calculated as:
-
-```text
-Monthly Return = (Current Adjusted Price / Previous Adjusted Price) - 1
-```
-
-## 6. Relational Database & SQL Analysis
-
-A SQLite relational database was developed to support structured financial analysis.
-
-The database separates company information from monthly return observations and uses primary and foreign keys to maintain relational integrity.
-
-### SQL Techniques
-
-- INNER JOIN
-- Common Table Expressions (CTEs)
-- GROUP BY
-- Conditional aggregation
-- CASE expressions
-- Window functions
-- Ranking functions
-- Rolling averages
-- Database views
-
-### Analytical Queries
-
-1. Security performance summaries
-2. Monthly market benchmark comparisons
-3. Market outperformance frequency
-4. Annual security rankings
-5. Economic period performance
-6. Rolling 12-month average returns
-
-## 7. Exploratory Data Analysis
-
-The exploratory analysis evaluates historical return distributions, investment growth, volatility, and relationships between securities.
-
-### Financial Performance Metrics
-
-- Arithmetic mean return
-- Geometric mean return
-- Annualized compound return
-- Annualized volatility
-- Coefficient of variation
-- Cumulative return
-- Maximum drawdown
-- Positive-month frequency
-- Correlation coefficients
-- Hypothetical investment growth
-
-The analysis distinguishes compound investment performance from arithmetic average returns.
-
-## 8. Regression & Econometric Analysis
-
-Ordinary Least Squares (OLS) regression models were developed to estimate the relationship between individual security returns and market returns.
-
-### Market Model
-
-```text
-R(i,t) = alpha(i) + beta(i) × R(m,t) + error(i,t)
-```
-
-Where:
-
-- R(i,t) represents the return of security i in month t.
-- R(m,t) represents the market return.
-- Alpha represents the regression intercept.
-- Beta measures sensitivity to market movements.
-- Error represents unexplained return variation.
-
-### Hypothesis Testing
-
-The primary market sensitivity hypothesis evaluates whether an individual security's beta differs from one.
-
-```text
-H0: Beta = 1
-H1: Beta ≠ 1
-```
-
-The analysis incorporates:
-
-- Two-sided hypothesis testing
-- Regression coefficient interpretation
-- Standard error estimation
-- Confidence intervals
-- Statistical significance assessment
-- R-squared and adjusted R-squared
-
-## 9. Regression Diagnostics & Robust Inference
-
-Regression assumptions were evaluated using graphical diagnostics and formal statistical tests.
-
-| Diagnostic Method | Purpose |
-|---|---|
-| Breusch–Pagan Test | Evaluate heteroskedasticity |
-| Breusch–Godfrey Test | Evaluate serial correlation |
-| Shapiro–Wilk Test | Assess residual normality |
-| Residual Plots | Identify potential model misspecification |
-| Standardized Residuals | Examine unusual observations |
-| Studentized Residuals | Evaluate potential outliers |
-| Cook's Distance | Identify potentially influential observations |
-
-### Robust Standard Errors
-
-Alternative covariance estimators were applied to assess the sensitivity of statistical inference:
-
-- Conventional OLS standard errors
-- HC3 robust standard errors
-- Newey–West HAC standard errors (4 monthly lags; 12-lag sensitivity analysis)
-
-The analysis compares inference across different covariance specifications rather than relying exclusively on conventional OLS standard errors.
-
-Potentially influential observations are flagged and retained rather than automatically removed.
-
-## 10. Advanced Financial Risk Analytics
-
-The project extends traditional return analysis through risk-adjusted performance measurement and financial econometrics.
-
-### Capital Asset Pricing Model (CAPM)
-
-```text
-R(i,t) - R(f,t) =
-alpha(i) + beta(i) × [R(m,t) - R(f,t)] + error(i,t)
-```
-
-Risk-free rates are incorporated to calculate security and market excess returns.
-
-CAPM analysis includes:
-
-- Alpha estimation
-- Market beta estimation
-- HAC-adjusted standard errors
-- Confidence intervals
-- Statistical significance testing
-
-### Risk-Adjusted Performance
-
-**Sharpe Ratio**
-
-Measures average excess return relative to the volatility of excess returns.
-
-**Sortino Ratio**
-
-Measures average excess return relative to downside deviation.
-
-### Risk Decomposition
-
-The single-factor market model decomposes historical return variance into:
-
-- Systematic market-related variance
-- Residual variance
-
-Residual variance may reflect company-specific influences, omitted risk factors, and other unexplained movements.
-
-### Rolling Beta
-
-A 36-month rolling regression framework evaluates changes in estimated market sensitivity throughout the research period.
-
-### Economic Period Analysis
-
-The study separates observations into three economic periods:
-
-| Period | Timeframe |
-|---|---|
-| Pre-pandemic | 2016–2019 |
-| Pandemic-era | 2020–2021 |
-| Post-pandemic study period | 2022–2025 |
-
-Interaction regression models and joint Wald tests evaluate whether estimated market sensitivities differ across these periods.
-
-These calendar-based classifications support comparative analysis but do not establish causal relationships.
-
-## 11. Tableau Executive Dashboard
-
-An interactive Tableau dashboard was developed to communicate historical financial performance and market risk.
-
-### Dashboard Components
-
-**Executive KPI Cards**
-
-- Securities analyzed
-- Months analyzed
-- Highest annualized return
-- Highest ending investment value
-
-**Interactive Visualizations**
-
-- Cumulative investment growth
-- Annualized risk versus return
-- Annualized return comparison
-- Monthly market outperformance rate
-
-The dashboard incorporates benchmark reference lines, dynamic calculated fields, comparative charts, and interactive tooltips.
-
-The Tableau workbook is maintained locally because it contains financial data and derived analytical outputs.
-
-## 12. Source Code Documentation
-
-The project follows a modular architecture that separates data engineering, database management, exploratory analysis, econometric modeling, and advanced financial risk analysis. Each script has a specific responsibility within the analytical pipeline.
-
-### 1. Data Engineering
-
-#### `python/data_collection.py`
-
-Serves as the foundation of the analytical pipeline by transforming authorized local historical financial data into structured datasets.
-
-**Key functionalities:**
-
-- Historical adjusted price ingestion.
-- Missing-value, duplicate, and data integrity validation.
-- Daily-to-monthly time-series resampling.
-- Monthly return calculation.
-- Wide-to-long data transformation.
-- Company, sector, and economic period classification.
-
-**Technical concepts:** ETL, data cleaning, feature engineering, Pandas, NumPy, and time-series processing.
-
-#### `python/build_database.py`
-
-Creates and populates a SQLite relational database using processed financial datasets.
-
-**Key functionalities:**
-
-- Relational database initialization.
-- Company and monthly return table population.
-- Primary and foreign key enforcement.
-- Transactional data loading.
-- Database integrity and record-count validation.
-- SQL analytical result extraction.
-
-**Technical concepts:** Relational database design, Python-SQL integration, transactions, and data integrity.
-
-#### `python/risk_free_collection.py`
-
-Integrates authorized monthly risk-free rates with historical security and market returns to support advanced financial modeling.
-
-**Key functionalities:**
-
-- Risk-free rate validation.
-- Monthly time-series alignment.
-- One-to-one dataset merging.
-- Security and market excess return calculation.
-- Preparation of CAPM input datasets.
-
-**Technical concepts:** Multi-source data integration, financial mathematics, time-series alignment, and feature engineering.
-
-### 2. Exploratory Data Analysis
-
-#### `analysis/01_descriptive_analysis.py`
-
-Evaluates the historical performance and statistical characteristics of individual securities and the market benchmark.
-
-**Key functionalities:**
-
-- Arithmetic and geometric mean returns.
-- Annualized compound returns and volatility.
-- Coefficient of variation.
-- Cumulative investment growth.
-- Maximum drawdown analysis.
-- Correlation analysis.
-- Statistical and financial visualizations.
-
-**Technical concepts:** Descriptive statistics, exploratory data analysis, financial performance measurement, Matplotlib, and Seaborn.
-
-### 3. Statistical Modeling and Econometrics
-
-#### `analysis/02_regression_analysis.R`
-
-Implements Ordinary Least Squares (OLS) regression to estimate the relationship between individual equity returns and market returns.
-
-**Key functionalities:**
-
-- Individual market regression models.
-- Market beta estimation.
-- Two-sided hypothesis testing against a benchmark beta of one.
-- Standard error and confidence interval calculation.
-- Statistical significance assessment.
-- Model goodness-of-fit evaluation.
-
-**Technical concepts:** Linear regression, econometrics, hypothesis testing, statistical inference, and coefficient interpretation.
-
-#### `analysis/03_regression_diagnostics.R`
-
-Evaluates regression assumptions and examines the reliability of statistical inference under alternative covariance estimators.
-
-**Key functionalities:**
-
-- Breusch–Pagan test for heteroskedasticity.
-- Breusch–Godfrey test for serial correlation.
-- Shapiro–Wilk test for residual normality.
-- Standardized and studentized residual analysis.
-- Cook's Distance for influential observations.
-- HC3 heteroskedasticity-consistent standard errors.
-- Newey–West HAC standard errors with 4- and 12-month lags.
-- Comparison of conventional and robust statistical inference.
-
-**Technical concepts:** Regression diagnostics, robust covariance estimation, model evaluation, residual analysis, and sensitivity analysis.
-
-#### `analysis/04_advanced_financial_analysis.R`
-
-Extends the traditional market regression framework through advanced financial risk measurement and econometric modeling.
-
-**Key functionalities:**
-
-- Capital Asset Pricing Model (CAPM).
-- Alpha and beta estimation.
-- Sharpe and Sortino ratios.
-- Annualized downside deviation.
-- Systematic and residual risk decomposition.
-- 36-month rolling beta estimation.
-- Economic period interaction regression.
-- Joint Wald hypothesis testing.
-- HAC-adjusted confidence intervals and statistical inference.
-
-**Technical concepts:** Financial econometrics, risk-adjusted performance, variance decomposition, rolling-window regression, interaction models, and time-series inference.
-
-### 4. SQL and Relational Analytics
-
-#### `sql/01_market_analysis.sql`
-
-Defines the relational database structure and six analytical views supporting financial performance and market risk analysis.
-
-| Analytical View | Purpose |
-|---|---|
-| `vw_performance_summary` | Summarizes historical monthly performance by security. |
-| `vw_market_comparison` | Compares individual security returns against the market benchmark. |
-| `vw_outperformance_summary` | Measures market outperformance frequency and average return differences. |
-| `vw_yearly_ranking` | Ranks equities within each calendar year based on their arithmetic mean monthly returns.|
-| `vw_period_performance` | Compares performance across predefined economic periods. |
-| `vw_rolling_performance` | Calculates rolling 12-month average monthly returns. |
-
-**Technical concepts:** Common Table Expressions (CTEs), joins, conditional aggregation, window functions, ranking functions, database views, indexing, and relational integrity.
-
-### 5. Project Configuration and Documentation
-
-| File | Purpose |
-|---|---|
-| `requirements.txt` | Specifies Python dependencies supporting the analytical environment. |
-| `.gitignore` | Excludes financial datasets, databases, reports, visualizations, Tableau workbooks, and temporary files from normal Git tracking. |
-| `README.md` | Documents project objectives, methodology, architecture, implementation, reproduction instructions, and data governance. |
-
-### 6. Analytical Workflow
+## 2. Project Architecture
 
 ```mermaid
 flowchart TD
-    A[Authorized Local Financial Data] --> B[Python Data Ingestion and Validation]
-    B --> C[Processed Financial Datasets]
+    A[Historical Adjusted Prices] --> B[Python ETL and Validation]
+    B --> C[Monthly Return Datasets]
     C --> D[SQLite Database]
     D --> E[Advanced SQL Analytics]
     C --> F[Exploratory Data Analysis]
     C --> G[OLS Regression]
     G --> H[Regression Diagnostics]
     C --> I[Risk-Free Rate Integration]
-    I --> J[Advanced Financial Analytics]
-    E --> K[Local Tableau Dashboard]
+    M[Monthly Risk-Free Rates] --> I
+    I --> J[CAPM and Advanced Risk Analytics]
+    E --> K[Tableau Executive Dashboard]
     F --> K
     H --> L[Research Reports]
     J --> L
     K --> L
 ```
 
-The modular architecture separates data preparation from analytical implementation, supporting maintainability, reproducibility, and structured financial research.
+The modular architecture separates data preparation, database management, statistical modeling, and visualization, supporting reproducibility and maintainability.
 
-All third-party financial inputs, generated analytical results, databases, Tableau workbooks, and research reports are intentionally excluded from the public repository.
+## 3. Technical Stack
 
-## 13. Repository Structure
+| Technology | Application |
+|---|---|
+| Python — Pandas, NumPy | ETL, validation, time-series processing, financial calculations |
+| Matplotlib, Seaborn | Exploratory and statistical visualization |
+| SQL, SQLite | Relational database design, analytical queries, window functions |
+| R — lmtest, sandwich | Econometric modeling, diagnostic tests, robust inference |
+| Tableau | Executive dashboard, calculated fields, KPIs, interactive visualizations |
+| Git, GitHub | Version control, documentation, data governance |
+
+## 4. Data Engineering & SQL Analytics
+
+### Data Processing
+
+The Python pipeline ingests historical adjusted closing prices and monthly risk-free returns from authorized local files.
+
+Processing includes:
+
+- Missing-value, duplicate, and data integrity validation.
+- Daily-to-monthly time-series resampling.
+- Monthly return calculation and wide-to-long transformation.
+- Company, sector, and economic period classification.
+- Monthly risk-free rate alignment and excess return calculation.
+
+### Relational Database
+
+The SQLite database separates security information from monthly financial observations.
+
+| Table | Description |
+|---|---|
+| `companies` | Security identifiers, company names, and sector classifications |
+| `monthly_returns` | Monthly observations, ticker symbols, returns, and economic periods |
+
+Primary keys, foreign keys, integrity constraints, and indexes support consistent and structured data management.
+
+### SQL Analytical Views
+
+| View | Business Application |
+|---|---|
+| `vw_performance_summary` | Summarize historical monthly performance |
+| `vw_market_comparison` | Compare equity returns against the benchmark |
+| `vw_outperformance_summary` | Measure market outperformance frequency |
+| `vw_yearly_ranking` | Rank equities by calendar-year arithmetic mean monthly returns |
+| `vw_period_performance` | Compare performance across economic periods |
+| `vw_rolling_performance` | Calculate rolling 12-month average monthly returns |
+
+**SQL techniques:** CTEs, joins, conditional aggregation, CASE expressions, window functions, ranking functions, and rolling calculations.
+
+## 5. Financial & Statistical Methodology
+
+### Exploratory Financial Analysis
+
+Historical performance is evaluated using arithmetic and geometric returns, annualized volatility, cumulative investment growth, maximum drawdown, positive-month frequency, and correlation analysis.
+
+Selected financial formulas:
+
+**Monthly return**
+
+$$
+R_t = \frac{P_t}{P_{t-1}} - 1
+$$
+
+where $P_t$ represents the month-end adjusted closing price.
+
+**Compound annualized return**
+
+$$
+R_{\text{annual}} =
+\left[\prod_{t=1}^{n}(1+R_t)\right]^{12/n}-1
+$$
+
+**Annualized volatility**
+
+$$
+\sigma_{\text{annual}}=\sigma_{\text{monthly}}\sqrt{12}
+$$
+
+**Maximum drawdown**
+
+$$
+MDD=\min_t\left(\frac{V_t}{\max_{j\leq t}V_j}-1\right)
+$$
+
+These measures distinguish compound investment performance from volatility and historical downside exposure.
+
+### Market Regression
+
+Ordinary Least Squares (OLS) models estimate individual equity sensitivity to market movements.
+
+$$
+R_{i,t}=\alpha_i+\beta_iR_{m,t}+\varepsilon_{i,t}
+$$
+
+The primary hypothesis evaluates whether market beta differs from one:
+
+$$
+H_0:\beta_i=1,\qquad H_1:\beta_i\neq1
+$$
+
+Regression analysis includes coefficient estimation, confidence intervals, two-sided hypothesis testing, statistical significance assessment, and model goodness of fit.
+
+### Regression Diagnostics & Robust Inference
+
+| Diagnostic | Purpose |
+|---|---|
+| Breusch–Pagan | Detect heteroskedasticity |
+| Breusch–Godfrey | Detect serial correlation |
+| Shapiro–Wilk | Assess residual normality |
+| Residual plots | Examine model behavior |
+| Cook's Distance | Identify potentially influential observations |
+
+Statistical inference is compared across conventional OLS, HC3 robust standard errors, and Newey–West HAC standard errors with four monthly lags and a twelve-lag sensitivity analysis.
+
+Potentially influential observations are flagged and retained rather than automatically removed.
+
+### Capital Asset Pricing Model (CAPM)
+
+Risk-free returns are integrated to estimate the relationship between individual security and market excess returns.
+
+$$
+R_{i,t}-R_{f,t}
+=\alpha_i+\beta_i(R_{m,t}-R_{f,t})+\varepsilon_{i,t}
+$$
+
+The model estimates risk-adjusted alpha and market beta, with HAC-adjusted confidence intervals and hypothesis tests.
+
+### Risk-Adjusted Performance
+
+Let $ER_t=R_t-R_{f,t}$ represent monthly excess returns.
+
+**Annualized Sharpe ratio**
+
+$$
+Sharpe=\frac{\overline{ER}}{s(ER)}\sqrt{12}
+$$
+
+**Annualized Sortino ratio**
+
+$$
+Sortino=
+\frac{\overline{ER}}
+{\sqrt{\frac{1}{n}\sum_{t=1}^{n}\min(ER_t,0)^2}}
+\sqrt{12}
+$$
+
+The Sharpe ratio measures excess return relative to overall excess return volatility, while the Sortino ratio focuses on downside deviation.
+
+### Advanced Risk Modeling
+
+The analysis extends traditional regression through:
+
+- **Risk decomposition:** Separates systematic market-related variance from residual variance.
+- **Rolling beta:** Uses a 36-month moving regression window to estimate time-varying market exposure.
+- **Interaction regression:** Estimates different market sensitivities across the 2016–2019, 2020–2021, and 2022–2025 economic periods.
+- **Joint Wald tests:** Evaluates whether market beta coefficients differ significantly across periods.
+
+Calendar-based economic comparisons identify statistical associations rather than causal relationships.
+
+## 6. Tableau Executive Dashboard
+
+Developed an interactive executive dashboard to translate financial and statistical analysis into accessible business intelligence.
+
+| Visualization | Analytical Purpose |
+|---|---|
+| Cumulative Investment Growth | Compare historical growth of a hypothetical $100 investment |
+| Risk vs. Return | Evaluate annualized performance relative to volatility |
+| Annualized Returns | Rank securities by compound annualized return |
+| Market Outperformance | Compare the frequency of monthly benchmark outperformance |
+
+The dashboard includes four dynamic KPI cards, benchmark reference lines, calculated fields, interactive tooltips, and a structured executive layout.
+
+The completed Tableau workbook is retained locally because it contains financial data and derived analytical outputs.
+
+## 7. Source Code Guide
+
+| File | Implementation |
+|---|---|
+| [`python/data_collection.py`](python/data_collection.py) | Ingests local historical prices, validates observations, and generates monthly financial datasets. |
+| [`python/build_database.py`](python/build_database.py) | Builds the SQLite database, validates relational integrity, and exports SQL analytical results. |
+| [`python/risk_free_collection.py`](python/risk_free_collection.py) | Aligns monthly risk-free returns and calculates security and market excess returns. |
+| [`analysis/01_descriptive_analysis.py`](analysis/01_descriptive_analysis.py) | Calculates descriptive statistics, investment growth, drawdown, volatility, and correlations. |
+| [`analysis/02_regression_analysis.R`](analysis/02_regression_analysis.R) | Estimates OLS market models, beta coefficients, confidence intervals, and hypothesis tests. |
+| [`analysis/03_regression_diagnostics.R`](analysis/03_regression_diagnostics.R) | Performs diagnostic tests, influence analysis, and robust covariance estimation. |
+| [`analysis/04_advanced_financial_analysis.R`](analysis/04_advanced_financial_analysis.R) | Implements CAPM, Sharpe and Sortino ratios, risk decomposition, rolling beta, and interaction regression. |
+| [`sql/01_market_analysis.sql`](sql/01_market_analysis.sql) | Defines relational tables, integrity constraints, indexes, and six analytical views. |
+| [`requirements.txt`](requirements.txt) | Defines Python environment dependencies. |
+| [`.gitignore`](.gitignore) | Excludes financial datasets, private outputs, and temporary development files. |
+
+## 8. Repository Structure
 
 ```text
 equity-market-risk-analytics/
-|
-|-- analysis/
-|   |-- 01_descriptive_analysis.py
-|   |-- 02_regression_analysis.R
-|   |-- 03_regression_diagnostics.R
-|   |-- 04_advanced_financial_analysis.R
-|
-|-- python/
-|   |-- data_collection.py
-|   |-- build_database.py
-|   |-- risk_free_collection.py
-|
-|-- sql/
-|   |-- 01_market_analysis.sql
-|
-|-- .gitignore
-|-- requirements.txt
-|-- README.md
+├── python/
+│   ├── data_collection.py
+│   ├── build_database.py
+│   └── risk_free_collection.py
+├── analysis/
+│   ├── 01_descriptive_analysis.py
+│   ├── 02_regression_analysis.R
+│   ├── 03_regression_diagnostics.R
+│   └── 04_advanced_financial_analysis.R
+├── sql/
+│   └── 01_market_analysis.sql
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-### Local-Only Components
+## 9. Reproducibility
 
-The following directories are intentionally excluded from the public repository:
+### Environment Setup
 
-```text
-data/
-dashboard/
-reports/
-visuals/
-```
-
-These directories contain downloaded financial datasets, processed records, database files, analytical results, generated visualizations, Tableau workbooks, and research reports.
-
-## 14. Reproducibility
-
-The analytical pipeline is organized into modular scripts to support reproducible research.
-
-### Environment
-
-- Python 3 with pandas 2.2 or newer
-- R
-- SQLite
-- Tableau Desktop
-- Python dependencies listed in requirements.txt
-- R packages including lmtest and sandwich
-
-### Required local inputs
-
-Only use data for which you have appropriate access and usage rights. The public code makes no network requests and includes no financial observations or example results.
-
-| Local path | Required columns | Input convention |
-|---|---|---|
-| `data/raw/daily_adjusted_prices.csv` | `Date,MSFT,WMT,JPM,XOM,SPY` | Daily adjusted closes covering Dec 2015–Dec 2025; positive prices, one row per trading date |
-| `data/raw/monthly_risk_free_rates.csv` | `Date,Risk_Free_Rate` | Month-end dates Jan 2016–Dec 2025; decimal monthly returns, not annualized yields |
-
-### Analytical Execution Order
-
-From the repository root, create an environment and prepare the ignored input and output folders:
+Requires Python 3 with pandas 2.2 or newer, R, SQLite, and Tableau Desktop for dashboard reconstruction.
 
 ```bash
 python3 -m venv .venv
@@ -544,13 +281,24 @@ python -m pip install -r requirements.txt
 mkdir -p data/raw reports visuals dashboard
 ```
 
-Install R and its required packages (in an R session):
+Install the required R packages in an R session:
 
 ```r
 install.packages(c("lmtest", "sandwich"))
 ```
 
-After independently obtaining authorized data in the specified formats, run:
+### Required Local Inputs
+
+Users must independently obtain financial data with appropriate access and usage rights.
+
+| Input File | Required Columns | Format |
+|---|---|---|
+| `data/raw/daily_adjusted_prices.csv` | Date, MSFT, WMT, JPM, XOM, SPY | Daily adjusted closes, Dec 2015–Dec 2025 |
+| `data/raw/monthly_risk_free_rates.csv` | Date, Risk_Free_Rate | Month-end dates, Jan 2016–Dec 2025; decimal monthly returns |
+
+### Execute the Analytical Pipeline
+
+Run the following commands from the repository root after preparing authorized local inputs:
 
 ```bash
 python python/data_collection.py
@@ -562,61 +310,47 @@ python python/risk_free_collection.py
 Rscript analysis/04_advanced_financial_analysis.R
 ```
 
-The SQL schema and views are executed by `build_database.py`. R scripts should be run from the repository root. The Tableau dashboard can be reconstructed locally using the generated descriptive statistics, cumulative growth and market outperformance files; no workbook or data is distributed here. Keep all generated outputs private unless appropriate publication rights have been established.
+The SQL schema and views are executed through `build_database.py`.
 
-## 15. Research Limitations
+The Tableau dashboard can be reconstructed locally using the generated descriptive statistics, cumulative investment growth, and market outperformance datasets.
 
-- Historical performance does not predict future investment outcomes.
-- The study covers a limited selection of securities.
-- Retrospective security selection may introduce selection and survivorship bias.
-- Monthly observations may not capture intramonth price fluctuations.
-- SPY is used as a proxy for the market portfolio.
-- Single-factor models may omit relevant risk factors.
-- Annualized volatility and risk-adjusted measures rely on scaling assumptions.
-- Multiple hypothesis tests require cautious interpretation.
+## 10. Research Limitations
+
+- Historical performance does not guarantee future outcomes.
+- The limited security selection may introduce selection and survivorship bias.
+- Monthly observations may not capture intramonth volatility and drawdowns.
+- SPY serves as a proxy for the broader market portfolio.
+- Single-factor models may omit relevant financial risk factors.
+- Annualized risk measures rely on scaling assumptions.
+- Multiple statistical tests require cautious interpretation.
 - Economic period comparisons do not establish causality.
 - Transaction costs and taxes are excluded.
 
-## 16. Data Governance & Responsible Usage
+## 11. Data Sources & Governance
 
-The original private research used historical financial information from Yahoo Finance and risk-free rate information from the Kenneth R. French Data Library. This publication copy preserves the analysis methodology but replaces the original provider-specific download routines with local-file input adapters. It does not access either service or redistribute its data.
+The original private research utilized two financial data sources:
 
-This repository is intended to demonstrate analytical methodology and technical implementation. It does not grant rights to access, use or redistribute third-party data.
+| Source | Information Used |
+|---|---|
+| [Yahoo Finance](https://finance.yahoo.com/) | Historical adjusted closing prices |
+| [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | Monthly RF column from the Fama/French 3 Factors dataset |
 
-To minimize unauthorized redistribution:
+This public repository preserves the analytical methodology but replaces the original provider-specific download routines with local-file ingestion. The analytical scripts do not automatically access either provider.
 
-- Original financial datasets are not included.
-- Processed financial observations are not included.
-- Financial database files are not included.
-- Derived analytical datasets and financial results are retained locally.
-- Tableau workbooks and research reports are retained locally.
-- Git ignore rules exclude sensitive project outputs.
+The following directories are intentionally excluded from version control:
 
-No ownership or redistribution rights over third-party financial data are claimed. Users are responsible for complying with applicable data provider terms and obtaining any necessary permissions before accessing, reproducing, or distributing financial information.
+```text
+data/
+reports/
+visuals/
+dashboard/
+```
 
-This project is intended for educational and analytical demonstration purposes and does not provide investment recommendations.
+No original financial datasets, processed financial observations, databases, generated financial results, research reports, or Tableau workbooks are distributed through this repository.
 
-## 17. Skills Demonstrated
+Users must comply with applicable data provider terms and obtain any required permissions before accessing, using, or distributing third-party financial information.
 
-**Data Engineering**
-
-ETL, automated local data processing, data validation, relational database design and time-series transformation.
-
-**Data Analytics**
-
-Exploratory analysis, advanced SQL, performance measurement, statistical visualization and business intelligence.
-
-**Statistics & Econometrics**
-
-OLS regression, hypothesis testing, robust inference, diagnostic testing, interaction models and rolling regression.
-
-**Financial Analytics**
-
-CAPM, market sensitivity, risk-adjusted performance, drawdown analysis and variance decomposition.
-
-**Business Intelligence**
-
-Tableau dashboard development, calculated fields, KPI design and analytical storytelling.
+This project is intended for educational and analytical demonstration purposes, not investment recommendations.
 
 ## Author
 
@@ -625,8 +359,4 @@ Tableau dashboard development, calculated fields, KPI design and analytical stor
 Graduate Student — Business Analytics  
 Seattle University
 
-[LinkedIn](https://www.linkedin.com/in/vy-vuong-b29a17287/) | [GitHub](https://github.com/vlqv9210)
-
----
-
-Independent educational research project demonstrating the integration of data engineering, financial analytics, econometrics, and business intelligence.
+[Portfolio](https://vlqv9210.github.io/vyvuong2_portfolio/) | [LinkedIn](https://www.linkedin.com/in/vy-vuong-b29a17287/) | [GitHub](https://github.com/vlqv9210)
